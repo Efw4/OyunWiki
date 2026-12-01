@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OyunWiki - Derinlemesine Oyun Hikayeleri</title>
+  <!-- Google Fonts & İkonlar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Harici CSS -->
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+  <!-- Ortak Üst Menü (Navigasyon) -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-accent">Oyun</span>Wiki
+      </a>
+      <nav class="nav-links">
+          <a href="index.html" class="active">Ana Sayfa</a>
+          <a href="discussions.html">Tartışmalar</a>
+          <a href="submit.html">Hikaye Öner</a>
+        </nav>
+      <!-- Tema Değiştirme (Bonus Puan Özelliği) -->
+      <button id="themeToggleBtn" class="theme-btn" aria-label="Temayı Değiştir">🌙</button>
+    </div>
+  </header>
+
+  <!-- Hero Bölümü (Arama & Karşılama) -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <span class="badge">Keşfet & Oku</span>
+      <h1>Oyunların Unutulmaz Hikayelerini Keşfet</h1>
+      <p>Sadece oynamakla kalma; atmosferi, karakter derinliğini ve arka plandaki felsefeyi incele.</p>
+      
+      <!-- Arama Kutusu (JavaScript Input Eventi İçin) -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Oyun adı veya tür ara (ör. Vahşi Batı, RDR2)...">
+      </div>
+    </div>
+  </section>
+
+  <!-- Oyun Kataloğu ve Kontroller -->
+  <main class="main-container">
+    
+    <div class="controls-bar">
+      <!-- Kategori Filtre Butonları -->
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-category="hepsi">Tümü</button>
+        <button class="filter-btn" data-category="Açık Dünya">Açık Dünya</button>
+        <button class="filter-btn" data-category="Korku & Hayatta Kalma">Korku & Hayatta Kalma</button>
+        <button class="filter-btn" data-category="Aksiyon & Savaş">Aksiyon & Savaş</button>
+        <button class="filter-btn" data-category="Strateji & RYO">Strateji & RYO</button>
+        <button class="filter-btn" data-category="Evren & MMORPG">Evren & MMORPG</button>
+      </div>
+
+      <!-- Sıralama Seçimi (JavaScript Change Eventi İçin) -->
+      <div class="sort-wrapper">
+        <label for="sortSelect">Sırala:</label>
+        <select id="sortSelect">
+          <option value="varsayilan">Önerilen</option>
+          <option value="satis">En Çok Satanlar</option>
+          <option value="puan">En Yüksek Puan</option>
+          <option value="yil-yeni">Çıkış Yılı (Yeni - Eski)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Dinamik Oyun Kartlarının Geleceği Alan (JavaScript innerHTML İle Basılacak) -->
+    <section class="games-grid" id="gamesGrid">
+      <!-- JavaScript burayı otomatik dolduracak -->
+    </section>
+
+    <!-- İnteraktif "Kararsız Kalanlara Oyun Öneri Testi" Bölümü -->
+    <section class="quiz-section">
+  <div class="quiz-card">
+    <div class="quiz-header">
+      <span class="quiz-tag">Oyun Tavsiye Motoru</span>
+      <h2>Ne Oynamak İstiyorsun?</h2>
+      <p>Birkaç kriter seç, zevkine en uygun hikayeli oyunu arşivden getirelim.</p>
+    </div>
+
+    <form id="gameQuizForm" class="quiz-form">
+      <!-- 1. Kriter: Evren & Tema -->
+      <div class="quiz-group">
+        <label for="quizTheme">Hangi Evrende Geçsin?</label>
+        <select id="quizTheme" required>
+          <option value="hepsi">Fark Etmez / Tümü</option>
+          <option value="vahsi-bati">Vahşi Batı & Tarihsel Dönem</option>
+          <option value="zombi-kiyamet">Zombi & Hayatta Kalma (Post-Apokaliptik)</option>
+          <option value="bilim-kurgu">Bilim Kurgu, Gelecek & Androidler</option>
+          <option value="fantastik">Karanlık Fantastik / Mitoloji</option>
+          <option value="suc-gerilim">Modern Şehir & Suç Dünyası</option>
+        </select>
+      </div>
+
+      <!-- 2. Kriter: Oynanış Yapısı -->
+      <div class="quiz-group">
+        <label for="quizGameplay">Nasıl Bir Deneyim Arıyorsun?</label>
+        <select id="quizGameplay" required>
+          <option value="acik-dunya">Uçsuz Bucaksız Açık Dünya & Keşif</option>
+          <option value="secim-odakli">Seçimlerin Hikayeyi Değiştirdiği İnteraktif Film</option>
+          <option value="hizli-aksiyon">Dövüş, Parkur ve Tempolu Aksiyon</option>
+          <option value="lineer-sinematik">Bölüm Bölüm İlerleyen Yoğun Sinematik Anlatı</option>
+        </select>
+      </div>
+
+      <!-- 3. Kriter: Atmosfer & Ton -->
+      <div class="quiz-group">
+        <label for="quizAtmosphere">Atmosfer Nasıl Olmalı?</label>
+        <select id="quizAtmosphere" required>
+          <option value="agır-dram">Duygusal, Ağır Dram ve Olgun Hikaye</option>
+          <option value="karanlik-gerilim">Sürekli Tetikte Tutan Kasvetli / Gerilim</option>
+          <option value="epik-kahramanlik">Epik Mücadele ve Güçlü Başkarakter</option>
+        </select>
+      </div>
+
+      <button type="button" id="btnQuizBul" class="quiz-submit-btn">Bana Oyun Bul ✨</button>
+    </form>
+
+    <!-- Sonuç Kutusu -->
+    <div id="quizResult" class="quiz-result hidden">
+      <!-- JS Dinamik Basacak -->
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- Ortak Alt Bilgi (Footer) -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <p>© 2026 OyunWiki. Web Programlama Dersi Final Projesi.</p>
+      <p class="footer-sub">Tüm hakları saklıdır. Oyun görselleri ve içerikleri tanıtım amaçlı kullanılmıştır.</p>
+    </div>
+  </footer>
+
+<style>
+  /* Mobilde sağa taşmaya sebep olan her şeyi ekrana zorla kitle */
+  @media (max-width: 768px) {
+    html, body {
+      max-width: 100vw !important;
+      overflow-x: clip !important;
+    }
+
+    /* Ana taşıyıcılar ekrandan taşamaz */
+    main, section, .hero-section, .controls-bar, .container {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Oyun kartları alanı: Grid yerine saf blok düzeni */
+    #gamesGrid {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 0 12px !important;
+      margin: 0 auto !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Kartların kendisi */
+    .game-card {
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 0 20px 0 !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+    }
+
+    .game-img-wrapper,
+    .game-img-wrapper img {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 200px !important;
+      object-fit: cover !important;
+    }
+
+    .game-info {
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+  }
+</style>
+
+  <!-- JavaScript Dosyası -->
+  <script src="JS/app.js"></script>
+</body>
+</html>

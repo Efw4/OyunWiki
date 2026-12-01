@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oyun Hikayesi İncele - OyunWiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+  <!-- Ortak Üst Menü -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-accent">Oyun</span>Wiki
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="discussions.html">Tartışmalar</a>
+        <a href="submit.html">Hikaye Öner</a>
+      </nav>
+      <button id="themeToggleBtn" class="theme-btn" aria-label="Temayı Değiştir">🌙</button>
+    </div>
+  </header>
+
+  <!-- Tam Ekran Animasyonlu Kapak Görseli -->
+  <section id="coverHero" class="cover-hero">
+    <div class="cover-media">
+      <img id="detailImage" src="https://placehold.co/1920x1080/1a1d26/f3f4f6?text=OyunWiki+Kapak" alt="Oyun Kapak Görseli" class="cover-img">
+      <div class="cover-overlay"></div>
+    </div>
+    <div class="cover-content container">
+      <h1 id="detailTitle">Red Dead Redemption 2: Sadakat, Çöküş ve Kefaret</h1>
+      <div class="detail-meta">
+        <span>Tür: Açık Dünya / Macera</span>
+        <span>•</span>
+        <span>Çıkış: 2018</span>
+        <span>•</span>
+        <span>Puan: ★ 9.8 / 10</span>
+      </div>
+      <span class="scroll-hint">Aşağı kaydırarak hikayeye geç ↓</span>
+    </div>
+  </section>
+
+ <main class="container detail-flow">
+
+    <!-- 1. Genel Bakış & Ön Tanım -->
+    <section id="introSection" class="detail-section reveal-block">
+      <h2>Genel Bakış</h2>
+      <div id="detailIntro">
+        <p>Oyunun kısa özeti yükleniyor...</p>
+      </div>
+    </section>
+
+<!-- 2. Uzun Hikaye -->
+    <section id="storySection" class="detail-section reveal-block">
+      <h2 id="detailSectionTitle">1899: Kanun Kaçaklarının Son Günleri</h2>
+      <div id="detailStoryBody">
+        <p>
+          1899 yılının Amerika'sında vahşi batı dönemi yavaş yavaş kapanmakta, yerini sanayileşmeye ve merkezi otoritenin demir yumruğuna bırakmaktadır.
+          Dutch van der Linde ve çetesi, modernleşen bu yeni dünyada eski özgürlük anlayışlarını korumaya çalışırken kaçınılmaz bir yok oluşa doğru sürüklenir.
+        </p>
+        <p>
+          Başkarakter Arthur Morgan, çetenin hem eli kolu hem de vicdanıdır. Ancak Blackwater'da ters giden bir soygunun ardından çete kaçak durumuna düşer ve
+          iç çatışmalar başlar.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Önemli Karakterler -->
+    <section id="charactersSection" class="detail-section reveal-block">
+      <h2>Önemli Karakterler</h2>
+      <div id="detailCharacters" class="character-grid">
+        <div class="character-card">
+          <h3>Arthur Morgan</h3>
+          <p>Çetenin en sadık uygulayıcısı. Zamanla kendi varlığını ve Dutch'ın ideallerini derinden sorgulayan bir trajedi figürü.</p>
+        </div>
+        <div class="character-card">
+          <h3>Dutch van der Linde</h3>
+          <p>Karizmatik ama giderek paranoyaklaşan çete lideri. "Her zaman bir planım var" vaatlerinin ardında kaybolan bir figür.</p>
+        </div>
+        <div class="character-card">
+          <h3>John Marston</h3>
+          <p>Geleceğini ailesiyle kurmaya çalışan genç silahşor. Arthur'un kefaretinin ve çabanın asıl mirası.</p>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- 4. Spoiler -->
+    <section id="spoilerSection" class="detail-section reveal-block">
+      <h2>⚠️ Hikaye Sonu & Final Analizi (Spoiler)</h2>
+      <p class="spoiler-sub">Oyunun finali ve ana mesajı hakkında kritik bilgiler içerir.</p>
+      <div id="spoilerContent">
+        <button id="spoilerToggle" type="button" class="spoiler-toggle-btn">İçeriği Göster</button>
+        <div id="spoilerTextBox" class="spoiler-box">
+          <p>
+            Arthur'un verem teşhisi almasıyla birlikte oyun bir hayatta kalma savaşından çok bir ruhsal arınma (kefaret) yolculuğuna dönüşür.
+            Oyuncunun seçimlerine bağlı olarak Arthur, son nefesini John'un ailesiyle kaçmasını sağlayarak bir dağ tepesinde gün doğumunu izlerken verir.
+            Hikayenin asıl felsefesi: <em>İnsan geçmişini değiştiremez ama son anında kim olmayı seçeceğine kendisi karar verebilir.</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sayfa Sonu Yönlendirme -->
+    <div class="detail-nav-footer">
+      <a href="index.html" class="read-story-btn">← Kataloğa Geri Dön</a>
+      <a href="submit.html" class="read-story-btn" style="background: var(--accent-gradient); color: #fff;">Farklı Bir Hikaye Öner →</a>
+    </div>
+
+  </main>
+
+  <!-- Ortak Alt Bilgi -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <p>© 2026 OyunWiki. Web Programlama Dersi Final Projesi.</p>
+      <p class="footer-sub">Tüm hakları saklıdır. Oyun görselleri ve içerikleri tanıtım amaçlı kullanılmıştır.</p>
+    </div>
+  </footer>
+
+  <script src="JS/app.js"></script>
+</body>
+</html>

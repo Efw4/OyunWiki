@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hikaye Öner - OyunWiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+  <!-- Ortak Üst Menü -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-accent">Oyun</span>Wiki
+      </a>
+      <nav class="nav-links">
+          <a href="index.html">Ana Sayfa</a>
+          <a href="discussions.html">Tartışmalar</a>
+          <a href="submit.html" class="active">Hikaye Öner</a>
+        </nav>
+      <button id="themeToggleBtn" class="theme-btn" aria-label="Temayı Değiştir">🌙</button>
+    </div>
+  </header>
+
+  <!-- Form Ana Kapsayıcı -->
+  <main class="main-container">
+    <section class="form-container">
+      
+      <div class="form-header">
+        <span class="badge">Topluluk Katkısı</span>
+        <h1>OyunWiki'ye Hikaye Öner</h1>
+        <p>Sitemizde henüz yer almayan veya derinlemesine incelemek istediğin bir oyun hikayesi mi var? Detayları bizimle paylaş, inceleyip yayınlayalım.</p>
+      </div>
+
+      <!-- Başarı Bildirimi (JS ile Açılır) -->
+      <div id="formSuccessMessage" class="alert-box alert-success hidden">
+        ✓ Hikaye öneriniz başarıyla alındı! İnceleme sonrasında kütüphaneye eklenecektir.
+      </div>
+
+      <!-- Hikaye Öneri Formu -->
+      <form id="storySubmitForm" novalidate class="custom-form">
+        
+        <!-- Ad Soyad -->
+        <div class="input-group">
+          <label for="authorName">Adınız Soyadınız <span class="required">*</span></label>
+          <input type="text" id="authorName" placeholder="Örn: Efe Ercan">
+          <small class="error-text" id="authorNameError"></small>
+        </div>
+
+        <!-- E-posta -->
+        <div class="input-group">
+          <label for="authorEmail">E-posta Adresiniz <span class="required">*</span></label>
+          <input type="email" id="authorEmail" placeholder="Örn: ornek@mail.com">
+          <small class="error-text" id="authorEmailError"></small>
+        </div>
+
+        <!-- Oyun Adı ve Türü (İki Sütun) -->
+        <div class="form-row">
+          <div class="input-group">
+            <label for="gameTitle">Oyunun Adı <span class="required">*</span></label>
+            <input type="text" id="gameTitle" placeholder="Örn: Cyberpunk 2077">
+            <small class="error-text" id="gameTitleError"></small>
+          </div>
+
+          <div class="input-group">
+            <label for="gameGenre">Oyunun Türü <span class="required">*</span></label>
+            <select id="gameGenre">
+              <option value="">Tür Seçiniz...</option>
+              <option value="Açık Dünya">Açık Dünya</option>
+              <option value="Bilim Kurgu">Bilim Kurgu</option>
+              <option value="Dram">Dram & Hayatta Kalma</option>
+              <option value="Aksiyon">Aksiyon & Macera</option>
+              <option value="Korku">Psikolojik Korku</option>
+              <option value="Diğer">Diğer</option>
+            </select>
+            <small class="error-text" id="gameGenreError"></small>
+          </div>
+        </div>
+
+        <!-- Hikaye / İnceleme Metni -->
+        <div class="input-group">
+          <label for="storyText">Oyunun Hikaye Özeti & Teması <span class="required">*</span></label>
+          <textarea id="storyText" rows="6" placeholder="Oyunun hikayesini, ana karakterlerini ve ana mesajını kısaca anlatın (en az 30 karakter)..."></textarea>
+          <div class="textarea-footer">
+            <small class="error-text" id="storyTextError"></small>
+            <span id="charCount" class="char-count">0 / 30</span>
+          </div>
+        </div>
+
+        <!-- Onay Kutusu -->
+        <div class="checkbox-group">
+          <label for="termsCheck">
+            <input type="checkbox" id="termsCheck">
+            <span>Yazdığım metnin özgün olduğunu ve OyunWiki'de yayınlanmasını onaylıyorum.</span>
+          </label>
+          <small class="error-text" id="termsCheckError"></small>
+        </div>
+
+        <!-- Gönder Butonu -->
+        <button type="submit" class="submit-btn">Öneriyi Gönder</button>
+      </form>
+
+    </section>
+  </main>
+
+  <!-- Ortak Alt Bilgi -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <p>© 2026 OyunWiki. Web Programlama Dersi Final Projesi.</p>
+      <p class="footer-sub">Tüm hakları saklıdır. Oyun görselleri ve içerikleri tanıtım amaçlı kullanılmıştır.</p>
+    </div>
+  </footer>
+
+  <script src="JS/app.js"></script>
+</body>
+</html>

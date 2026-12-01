@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tartışmalar - OyunWiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+  <!-- Üst Gezinme Çubuğu -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-accent">Oyun</span>Wiki
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="discussions.html" class="active">Tartışmalar</a>
+        <a href="submit.html">Hikaye Öner</a>
+      </nav>
+      <button id="themeToggleBtn" class="theme-btn" aria-label="Temayı Değiştir">🌙</button>
+    </div>
+  </header>
+
+  <!-- Sayfa Başlığı -->
+  <section class="hero">
+    <div class="container">
+      <h1>Oyuncu Tartışmaları & Rehber Alanı</h1>
+      <p>Oyunların hikayeleri, teorileri, karakter seçimleri ve ipuçları hakkında başlık aç, toplulukla paylaş.</p>
+    </div>
+  </section>
+
+  <!-- Ana İçerik -->
+  <main class="container">
+    <div class="discussions-wrapper">
+      <!-- Yeni Tartışma Açma Formu -->
+      <section class="discussion-composer">
+        <h2>Yeni Tartışma Başlat</h2>
+        <form id="discussionForm" class="discussion-form">
+          <div class="discussion-form-row">
+            <div class="form-group">
+              <label for="discGame">İlgili Oyun</label>
+              <select id="discGame" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="discAuthor">Takma Adın</label>
+              <input type="text" id="discAuthor" class="form-control" placeholder="Örn: ArthurMorgan99" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="discTitle">Konu Başlığı</label>
+            <input type="text" id="discTitle" class="form-control" placeholder="Örn: RDR2'de yüksek onur mu düşük onur mu daha etkileyici?" required>
+          </div>
+          <div class="form-group">
+            <label for="discBody">Tartışma / Rehber Yazısı</label>
+            <textarea id="discBody" rows="4" class="form-control" placeholder="Görüşünü, teorini veya ipucunu yaz..." required></textarea>
+          </div>
+          <div>
+            <button type="submit" class="btn-primary-pill">Konuyu Paylaş</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Oyun Bazlı Filtre ve Konu Listesi -->
+      <section class="discussion-feed">
+        <div class="feed-header">
+          <h2>Açılan Başlıklar</h2>
+          <select id="discFilterGame" class="sort-select">
+            <option value="hepsi">Tüm Oyunlar</option>
+          </select>
+        </div>
+        <div id="discussionsList" class="threads-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <p>© 2026 OyunWiki. Web Programlama Dersi Final Projesi.</p>
+      <p class="footer-sub">Tüm hakları saklıdır. Oyun görselleri ve içerikleri tanıtım amaçlı kullanılmıştır.</p>
+    </div>
+  </footer>
+
+<script src="JS/app.js"></script>
+</body>
+</html>
